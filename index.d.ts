@@ -28,6 +28,9 @@ import {filterStream} from 'web-stream-transform';
 const evens = ReadableStream.from([1, 2, 3, 4]).pipeThrough(filterStream(x => x % 2 === 0));
 ```
 */
+export function filterStream<T, S extends T>(
+  function_: (chunk: T) => chunk is S
+): TransformStream<T, S>;
 export function filterStream<T>(
   function_: (chunk: T) => boolean | PromiseLike<boolean>
 ): TransformStream<T, T>;
