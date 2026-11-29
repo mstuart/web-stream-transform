@@ -9,6 +9,11 @@ import {
 
 expectType<TransformStream<number, string>>(mapStream<number, string>(String));
 expectType<TransformStream<number, number>>(filterStream<number>((x) => x > 0));
+expectType<TransformStream<number | undefined, number>>(
+  filterStream(
+    (chunk: number | undefined): chunk is number => chunk !== undefined
+  )
+);
 expectType<TransformStream<number, number>>(takeStream<number>(5));
 expectType<TransformStream<number, number[]>>(batchStream<number>(3));
 expectType<TransformStream<string, string>>(
