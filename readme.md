@@ -55,6 +55,8 @@ Returns a `TransformStream` that collects chunks into arrays of `size`, flushing
 ### tapStream(function_)
 
 Returns a `TransformStream` that calls `function_` for side effects but passes chunks through unchanged.
+The callback result is awaited and discarded, so callbacks that return a
+value (such as `array.push`) are supported.
 
 ## Related
 

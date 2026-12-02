@@ -238,6 +238,17 @@ test("tapStream works with async side effects", async (t) => {
   t.deepEqual(seen, ["a", "b"]);
 });
 
+test("tapStream discards synchronous and asynchronous callback results", async (t) => {
+  const seen = [];
+  const result = await collectStream(
+    createReadable([1, 2, 3])
+      .pipeThrough(tapStream((chunk) => seen.push(chunk)))
+      .pipeThrough(tapStream(async (chunk) => chunk * 10))
+  );
+  t.deepEqual(result, [1, 2, 3]);
+  t.deepEqual(seen, [1, 2, 3]);
+});
+
 test("tapStream handles empty stream", async (t) => {
   const seen = [];
   const result = await collectStream(
