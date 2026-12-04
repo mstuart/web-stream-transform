@@ -40,7 +40,8 @@ Returns a `TransformStream` that applies `function_` to each chunk.
 
 ### filterStream(function_)
 
-Returns a `TransformStream` that only passes chunks where `function_` returns `true`.
+Returns a `TransformStream` that passes chunks where the awaited predicate
+result is truthy and drops chunks where it is falsy.
 
 ### takeStream(count)
 

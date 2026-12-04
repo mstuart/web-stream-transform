@@ -99,6 +99,19 @@ test("filterStream works with async predicate", async (t) => {
   t.deepEqual(result, [2, 3]);
 });
 
+test("filterStream accepts truthy and falsy predicate results", async (t) => {
+  const numbers = await collectStream(
+    createReadable([0, 1, 2]).pipeThrough(filterStream((chunk) => chunk))
+  );
+  const strings = await collectStream(
+    createReadable(["", "a", "b"]).pipeThrough(
+      filterStream((chunk) => Promise.resolve(chunk))
+    )
+  );
+  t.deepEqual(numbers, [1, 2]);
+  t.deepEqual(strings, ["a", "b"]);
+});
+
 test("filterStream handles empty stream", async (t) => {
   const result = await collectStream(
     createReadable([]).pipeThrough(filterStream(() => true))
