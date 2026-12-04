@@ -18,7 +18,7 @@ export function mapStream<I, O>(
 /**
 Create a TransformStream that filters chunks based on a predicate function.
 
-@param function_ - The predicate function. Chunks where this returns false are dropped.
+@param function_ - The predicate function. Chunks with a falsy awaited result are dropped.
 @returns A TransformStream that filters chunks.
 
 @example
@@ -32,7 +32,7 @@ export function filterStream<T, S extends T>(
   function_: (chunk: T) => chunk is S
 ): TransformStream<T, S>;
 export function filterStream<T>(
-  function_: (chunk: T) => boolean | PromiseLike<boolean>
+  function_: (chunk: T) => unknown
 ): TransformStream<T, T>;
 
 /**

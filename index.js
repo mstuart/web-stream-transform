@@ -15,7 +15,7 @@ export function mapStream(function_) {
 /**
 Create a TransformStream that filters chunks based on a predicate function.
 
-@param {(...arguments_: unknown[]) => unknown} function_ - The predicate function. Chunks where this returns false are dropped.
+@param {(...arguments_: unknown[]) => unknown} function_ - The predicate function. Chunks with a falsy awaited result are dropped.
 @returns {TransformStream} A TransformStream that filters chunks.
 */
 export function filterStream(function_) {

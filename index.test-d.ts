@@ -37,6 +37,12 @@ expectType<TransformStream<number, number>>(
 expectType<TransformStream<number, number>>(
   filterStream<number>(() => condition)
 );
+expectType<TransformStream<number, number>>(
+  filterStream<number>((chunk) => chunk)
+);
+expectType<TransformStream<string, string>>(
+  filterStream<string>((chunk) => Promise.resolve(chunk))
+);
 expectType<TransformStream<number, number>>(tapStream<number>(() => effect));
 const seen: number[] = [];
 expectType<TransformStream<number, number>>(
