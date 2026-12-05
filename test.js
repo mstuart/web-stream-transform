@@ -10,7 +10,8 @@ import {
 async function collectStream(readable) {
   const results = [];
   const reader = readable.getReader();
-  for (;;) {
+  // biome-ignore lint/suspicious/noUnnecessaryConditions: Read until the stream reports completion.
+  while (true) {
     // biome-ignore lint/performance/noAwaitInLoops: Stream reads are inherently sequential.
     const { done, value } = await reader.read();
     if (done) {
