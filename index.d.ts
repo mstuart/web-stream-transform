@@ -18,7 +18,7 @@ export function mapStream<I, O>(
 /**
 Create a TransformStream that filters chunks based on a predicate function.
 
-@param function_ - The predicate function. Chunks where this returns false are dropped.
+@param function_ - The predicate function. Chunks with a falsy awaited result are dropped.
 @returns A TransformStream that filters chunks.
 
 @example
@@ -32,7 +32,7 @@ export function filterStream<T, S extends T>(
   function_: (chunk: T) => chunk is S
 ): TransformStream<T, S>;
 export function filterStream<T>(
-  function_: (chunk: T) => boolean | PromiseLike<boolean>
+  function_: (chunk: T) => unknown
 ): TransformStream<T, T>;
 
 /**
@@ -68,6 +68,7 @@ export function batchStream<T>(size: number): TransformStream<T, T[]>;
 
 /**
 Create a TransformStream that calls a function for side effects but passes chunks through unchanged.
+The callback result is awaited and discarded.
 
 @param function_ - The function to call for each chunk.
 @returns A TransformStream that taps into the stream.
@@ -80,5 +81,5 @@ const logged = ReadableStream.from([1, 2, 3]).pipeThrough(tapStream(x => console
 ```
 */
 export function tapStream<T>(
-  function_: (chunk: T) => void | PromiseLike<void>
+  function_: (chunk: T) => unknown
 ): TransformStream<T, T>;

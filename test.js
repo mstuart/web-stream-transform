@@ -99,6 +99,19 @@ test("filterStream works with async predicate", async (t) => {
   t.deepEqual(result, [2, 3]);
 });
 
+test("filterStream accepts truthy and falsy predicate results", async (t) => {
+  const numbers = await collectStream(
+    createReadable([0, 1, 2]).pipeThrough(filterStream((chunk) => chunk))
+  );
+  const strings = await collectStream(
+    createReadable(["", "a", "b"]).pipeThrough(
+      filterStream((chunk) => Promise.resolve(chunk))
+    )
+  );
+  t.deepEqual(numbers, [1, 2]);
+  t.deepEqual(strings, ["a", "b"]);
+});
+
 test("filterStream handles empty stream", async (t) => {
   const result = await collectStream(
     createReadable([]).pipeThrough(filterStream(() => true))
@@ -236,6 +249,17 @@ test("tapStream works with async side effects", async (t) => {
   );
   t.deepEqual(result, ["a", "b"]);
   t.deepEqual(seen, ["a", "b"]);
+});
+
+test("tapStream discards synchronous and asynchronous callback results", async (t) => {
+  const seen = [];
+  const result = await collectStream(
+    createReadable([1, 2, 3])
+      .pipeThrough(tapStream((chunk) => seen.push(chunk)))
+      .pipeThrough(tapStream(async (chunk) => chunk * 10))
+  );
+  t.deepEqual(result, [1, 2, 3]);
+  t.deepEqual(seen, [1, 2, 3]);
 });
 
 test("tapStream handles empty stream", async (t) => {
