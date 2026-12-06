@@ -11,6 +11,10 @@ import {mapStream} from 'web-stream-transform';
 const doubled = ReadableStream.from([1, 2, 3]).pipeThrough(mapStream(x => x * 2));
 ```
 */
+// biome-ignore lint/style/useUnifiedTypeSignatures: Infer mixed callback return types while retaining explicit resolved output arguments.
+export function mapStream<I, O>(
+  function_: (chunk: I) => O
+): TransformStream<I, Awaited<O>>;
 export function mapStream<I, O>(
   function_: (chunk: I) => O | PromiseLike<O>
 ): TransformStream<I, Awaited<O>>;
