@@ -68,6 +68,15 @@ test("mapStream transforms to different types", async (t) => {
   t.deepEqual(result, ["1", "2", "3"]);
 });
 
+test("mapStream awaits mixed synchronous and asynchronous results in order", async (t) => {
+  const result = await collectStream(
+    createReadable([1, 2, 3]).pipeThrough(
+      mapStream((chunk) => (chunk === 2 ? Promise.resolve("two") : chunk))
+    )
+  );
+  t.deepEqual(result, [1, "two", 3]);
+});
+
 // FilterStream tests
 
 test("filterStream keeps matching chunks", async (t) => {

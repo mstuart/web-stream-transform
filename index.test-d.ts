@@ -34,6 +34,11 @@ declare const effect: PromiseLike<void>;
 expectType<TransformStream<number, number>>(
   mapStream<number, PromiseLike<number>>(() => value)
 );
+declare const mixedMapper: (chunk: number) => number | Promise<string>;
+expectType<TransformStream<number, number | string>>(mapStream(mixedMapper));
+expectType<TransformStream<number, number>>(
+  mapStream<number, number>(() => value)
+);
 expectType<TransformStream<number, number>>(
   filterStream<number>(() => condition)
 );

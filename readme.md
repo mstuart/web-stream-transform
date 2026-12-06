@@ -79,6 +79,8 @@ const result = ReadableStream.from([1, 2, 3, 4, 5, 6])
 ### mapStream(function_)
 
 Returns a `TransformStream` that applies `function_` to each chunk.
+The mapper may return synchronous or asynchronous values, including a mix of
+different types. TypeScript infers the awaited output type.
 
 ### filterStream(function_)
 
