@@ -73,6 +73,7 @@ export function batchStream<T>(size: number): TransformStream<T, T[]>;
 /**
 Create a TransformStream that calls a function for side effects but passes chunks through unchanged.
 The callback result is awaited and discarded.
+A thrown error or rejected callback result errors the stream before forwarding the chunk.
 
 @param function_ - The function to call for each chunk.
 @returns A TransformStream that taps into the stream.

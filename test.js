@@ -272,6 +272,20 @@ test("tapStream discards synchronous and asynchronous callback results", async (
   t.deepEqual(seen, [1, 2, 3]);
 });
 
+test("tapStream rejects with the callback error before forwarding the chunk", async (t) => {
+  const failure = new Error("Tap callback failed");
+  const reader = createReadable(["chunk"])
+    .pipeThrough(tapStream(() => Promise.reject(failure)))
+    .getReader();
+
+  try {
+    const error = await t.throwsAsync(reader.read());
+    t.is(error, failure);
+  } finally {
+    reader.releaseLock();
+  }
+});
+
 test("tapStream handles empty stream", async (t) => {
   const seen = [];
   const result = await collectStream(
