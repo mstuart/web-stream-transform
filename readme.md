@@ -89,13 +89,13 @@ result is truthy and drops chunks where it is falsy.
 
 ### takeStream(count)
 
-A count of zero closes the readable side immediately, without waiting for upstream data.
+The count must be a non-negative safe integer. A count of zero closes the readable side immediately, without waiting for upstream data.
 
 Returns a `TransformStream` that passes only the first `count` chunks then terminates.
 
 ### batchStream(size)
 
-Returns a `TransformStream` that collects chunks into arrays of `size`, flushing any remainder on close.
+Returns a `TransformStream` that collects chunks into arrays of `size`, flushing any remainder on close. Size must be a positive integer no greater than 4,294,967,295, the maximum JavaScript array length.
 
 ### tapStream(function_)
 
