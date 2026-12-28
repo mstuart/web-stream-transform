@@ -39,6 +39,10 @@ export function takeStream(count) {
     throw new TypeError("Expected count to be a non-negative integer");
   }
 
+  if (count > Number.MAX_SAFE_INTEGER) {
+    throw new RangeError("Expected count to be a safe integer");
+  }
+
   let taken = 0;
   return new TransformStream({
     start(controller) {
@@ -59,6 +63,8 @@ export function takeStream(count) {
   });
 }
 
+const maximumArrayLength = 2 ** 32 - 1;
+
 /**
 Create a TransformStream that collects chunks into arrays of a given size.
 
@@ -68,6 +74,10 @@ Create a TransformStream that collects chunks into arrays of a given size.
 export function batchStream(size) {
   if (!Number.isInteger(size) || size <= 0) {
     throw new TypeError("Expected size to be a positive integer");
+  }
+
+  if (size > maximumArrayLength) {
+    throw new RangeError(`Expected size to be at most ${maximumArrayLength}`);
   }
 
   let buffer = [];

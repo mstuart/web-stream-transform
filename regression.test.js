@@ -1,5 +1,5 @@
 import test from "ava";
-import { takeStream } from "./index.js";
+import { batchStream, takeStream } from "./index.js";
 
 test("takeStream(0) closes without waiting for an upstream chunk", async (t) => {
   const transform = takeStream(0);
@@ -17,4 +17,16 @@ test("takeStream(0) closes without waiting for an upstream chunk", async (t) => 
     clearTimeout(timeout);
     await reader.cancel();
   }
+});
+
+test("rejects take counts that the counter cannot reach reliably", (t) => {
+  t.throws(() => takeStream(Number.MAX_SAFE_INTEGER + 1), {
+    instanceOf: RangeError,
+  });
+  t.notThrows(() => takeStream(Number.MAX_SAFE_INTEGER));
+});
+
+test("rejects batch sizes larger than a JavaScript array", (t) => {
+  t.throws(() => batchStream(2 ** 32), { instanceOf: RangeError });
+  t.notThrows(() => batchStream(2 ** 32 - 1));
 });
