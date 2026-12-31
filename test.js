@@ -138,6 +138,30 @@ test("takeStream limits output to count", async (t) => {
   t.deepEqual(result, [1, 2, 3]);
 });
 
+test("takeStream cancels the upstream source after taking enough chunks", async (t) => {
+  const { promise: cancelled, resolve: markCancelled } =
+    Promise.withResolvers();
+  const sourceLength = 100;
+  let produced = 0;
+  const source = new ReadableStream({
+    cancel() {
+      markCancelled(true);
+    },
+    pull(controller) {
+      produced += 1;
+      controller.enqueue(produced);
+      if (produced === sourceLength) {
+        controller.close();
+        markCancelled(false);
+      }
+    },
+  });
+
+  t.deepEqual(await collectStream(source.pipeThrough(takeStream(2))), [1, 2]);
+  t.true(await cancelled);
+  t.true(produced < sourceLength);
+});
+
 test("takeStream returns all when count exceeds length", async (t) => {
   const result = await collectStream(
     createReadable([1, 2]).pipeThrough(takeStream(5))
